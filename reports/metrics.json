@@ -1,0 +1,79 @@
+{
+  "facts": {
+    "invoices": 2466,
+    "customers": 100,
+    "countries": 5,
+    "late_rate": 0.356,
+    "train_invoices": 1930,
+    "test_invoices": 536,
+    "train_period": "2012-01-03 to 2013-06-30",
+    "test_period": "2013-07-01 to 2013-12-02",
+    "late_rate_disputed": 0.683,
+    "late_rate_not_disputed": 0.259,
+    "late_rate_paperless": 0.275,
+    "late_rate_paper": 0.432,
+    "median_days_late_when_late": 8.0,
+    "bands": [
+      {
+        "band": "Low",
+        "invoices": 331,
+        "late_rate": 0.091,
+        "avg_days_late": 5.2
+      },
+      {
+        "band": "Medium",
+        "invoices": 82,
+        "late_rate": 0.439,
+        "avg_days_late": 6.194
+      },
+      {
+        "band": "High",
+        "invoices": 123,
+        "late_rate": 0.691,
+        "avg_days_late": 9.953
+      }
+    ]
+  },
+  "results": [
+    {
+      "model": "Baseline: past late rate only",
+      "roc_auc": 0.851,
+      "pr_auc": 0.642,
+      "precision@0.5": 0.62,
+      "recall@0.5": 0.768,
+      "late_caught_top20pct": 0.49
+    },
+    {
+      "model": "Logistic regression",
+      "roc_auc": 0.867,
+      "pr_auc": 0.707,
+      "precision@0.5": 0.684,
+      "recall@0.5": 0.616,
+      "late_caught_top20pct": 0.497
+    },
+    {
+      "model": "Random forest",
+      "roc_auc": 0.857,
+      "pr_auc": 0.706,
+      "precision@0.5": 0.647,
+      "recall@0.5": 0.642,
+      "late_caught_top20pct": 0.503
+    },
+    {
+      "model": "Gradient boosting",
+      "roc_auc": 0.863,
+      "pr_auc": 0.682,
+      "precision@0.5": 0.674,
+      "recall@0.5": 0.603,
+      "late_caught_top20pct": 0.51
+    },
+    {
+      "model": "Logistic regression + dispute flag (collection stage)",
+      "roc_auc": 0.901,
+      "pr_auc": 0.775,
+      "precision@0.5": 0.693,
+      "recall@0.5": 0.689,
+      "late_caught_top20pct": 0.543
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "issue": {
+    "features": [
+      "hist_late_rate",
+      "hist_avg_days_late",
+      "open_overdue_now",
+      "new_customer",
+      "log_amount",
+      "paperless",
+      "country_406",
+      "country_770",
+      "country_818",
+      "country_897"
+    ],
+    "labels": {
+      "hist_late_rate": "Customer's past late-payment rate",
+      "hist_avg_days_late": "Customer's average days late",
+      "open_overdue_now": "Other invoices currently overdue",
+      "new_customer": "New customer (no payment history)",
+      "log_amount": "Invoice amount",
+      "paperless": "Electronic (paperless) billing",
+      "country_406": "Country 406",
+      "country_770": "Country 770",
+      "country_818": "Country 818",
+      "country_897": "Country 897"
+    },
+    "mean": {
+      "hist_late_rate": 0.3814139706118121,
+      "hist_avg_days_late": 3.502850406984749,
+      "open_overdue_now": 0.09407948094079481,
+      "new_customer": 0.07339821573398216,
+      "log_amount": 4.015181278863433,
+      "paperless": 0.4878345498783455,
+      "country_406": 0.22749391727493917,
+      "country_770": 0.20519059205190593,
+      "country_818": 0.15693430656934307,
+      "country_897": 0.16058394160583941
+    },
+    "scale": {
+      "hist_late_rate": 0.2547795176572303,
+      "hist_avg_days_late": 4.679376044042574,
+      "open_overdue_now": 0.33099763209124994,
+      "new_customer": 0.2607890290273921,
+      "log_amount": 0.43718684476227576,
+      "paperless": 0.49985197991339153,
+      "country_406": 0.4192140680819792,
+      "country_770": 0.40384082629830065,
+      "country_818": 0.36373882112161543,
+      "country_897": 0.36714675445136624
+    },
+    "coef": {
+      "hist_late_rate": 1.0523944708852337,
+      "hist_avg_days_late": 0.5299085308561273,
+      "open_overdue_now": 0.24787244392789817,
+      "new_customer": 0.21900843354094857,
+      "log_amount": 0.22546053915185554,
+      "paperless": -0.47239961475599196,
+      "country_406": 0.10624300634594226,
+      "country_770": 0.1316446209419347,
+      "country_818": 0.12248877919456562,
+      "country_897": 0.07274595703311207
+    },
+    "intercept": -0.8276785257779793
+  },
+  "collection": {
+    "features": [
+      "hist_late_rate",
+      "hist_avg_days_late",
+      "open_overdue_now",
+      "new_customer",
+      "log_amount",
+      "paperless",
+      "country_406",
+      "country_770",
+      "country_818",
+      "country_897",
+      "disputed"
+    ],
+    "labels": {
+      "hist_late_rate": "Customer's past late-payment rate",
+      "hist_avg_days_late": "Customer's average days late",
+      "open_overdue_now": "Other invoices currently overdue",
+      "new_customer": "New customer (no payment history)",
+      "log_amount": "Invoice amount",
+      "paperless": "Electronic (paperless) billing",
+      "country_406": "Country 406",
+      "country_770": "Country 770",
+      "country_818": "Country 818",
+      "country_897": "Country 897",
+      "disputed": "Invoice disputed"
+    },
+    "mean": {
+      "hist_late_rate": 0.3814139706118121,
+      "hist_avg_days_late": 3.502850406984749,
+      "open_overdue_now": 0.09407948094079481,
+      "new_customer": 0.07339821573398216,
+      "log_amount": 4.015181278863433,
+      "paperless": 0.4878345498783455,
+      "country_406": 0.22749391727493917,
+      "country_770": 0.20519059205190593,
+      "country_818": 0.15693430656934307,
+      "country_897": 0.16058394160583941,
+      "disputed": 0.22749391727493917
+    },
+    "scale": {
+      "hist_late_rate": 0.2547795176572303,
+      "hist_avg_days_late": 4.679376044042574,
+      "open_overdue_now": 0.33099763209124994,
+      "new_customer": 0.2607890290273921,
+      "log_amount": 0.43718684476227576,
+      "paperless": 0.49985197991339153,
+      "country_406": 0.4192140680819792,
+      "country_770": 0.40384082629830065,
+      "country_818": 0.36373882112161543,
+      "country_897": 0.36714675445136624,
+      "disputed": 0.4192140680819792
+    },
+    "coef": {
+      "hist_late_rate": 1.1324883505709138,
+      "hist_avg_days_late": 0.6716596416925619,
+      "open_overdue_now": 0.25971439287549347,
+      "new_customer": 0.29659515668141845,
+      "log_amount": 0.15916284775578904,
+      "paperless": -0.5927736851750427,
+      "country_406": -0.1938356898181444,
+      "country_770": 0.11619317612485032,
+      "country_818": -0.14987812631114397,
+      "country_897": -0.017024245014321104,
+      "disputed": 1.0901452820891988
+    },
+    "intercept": -0.9619421616858012
+  },
+  "base_rate": 0.3761658031088083,
+  "prior_strength": 3.0,
+  "amount_range": [
+    5.26,
+    128.28
+  ],
+  "bands": {
+    "low": 0.3,
+    "high": 0.6
+  },
+  "test_metrics": {
+    "Baseline: past late rate only": {
+      "model": "Baseline: past late rate only",
+      "roc_auc": 0.851,
+      "pr_auc": 0.642,
+      "precision@0.5": 0.62,
+      "recall@0.5": 0.768,
+      "late_caught_top20pct": 0.49
+    },
+    "Logistic regression": {
+      "model": "Logistic regression",
+      "roc_auc": 0.867,
+      "pr_auc": 0.707,
+      "precision@0.5": 0.684,
+      "recall@0.5": 0.616,
+      "late_caught_top20pct": 0.497
+    },
+    "Random forest": {
+      "model": "Random forest",
+      "roc_auc": 0.857,
+      "pr_auc": 0.706,
+      "precision@0.5": 0.647,
+      "recall@0.5": 0.642,
+      "late_caught_top20pct": 0.503
+    },
+    "Gradient boosting": {
+      "model": "Gradient boosting",
+      "roc_auc": 0.863,
+      "pr_auc": 0.682,
+      "precision@0.5": 0.674,
+      "recall@0.5": 0.603,
+      "late_caught_top20pct": 0.51
+    },
+    "Logistic regression + dispute flag (collection stage)": {
+      "model": "Logistic regression + dispute flag (collection stage)",
+      "roc_auc": 0.901,
+      "pr_auc": 0.775,
+      "precision@0.5": 0.693,
+      "recall@0.5": 0.689,
+      "late_caught_top20pct": 0.543
+    }
+  }
+}

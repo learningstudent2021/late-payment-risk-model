@@ -1,0 +1,34 @@
+{
+  "_about": "Plain-English risk notes written in advance by an AI model (Claude) for each combination of risk band and main driver. The app picks the note that matches the score.",
+  "actions": {
+    "High": "Call before the due date, confirm the invoice has been received and approved, and agree a payment date in writing.",
+    "Medium": "Send a friendly reminder a week before the due date and check there are no queries holding up payment.",
+    "Low": "Standard process. No extra chasing needed before the due date."
+  },
+  "notes": {
+    "High|hist_late_rate": "This customer has paid most of their recent invoices late, and nothing about this invoice suggests a change. Treat it as likely to be late unless you step in early.",
+    "High|hist_avg_days_late": "When this customer pays late, they tend to pay very late. Even if this invoice is only slightly delayed, the cash impact could be several weeks.",
+    "High|open_overdue_now": "This customer already has other invoices overdue right now. A new invoice usually joins the same queue, so expect it to be paid late too.",
+    "High|disputed": "A dispute has been raised on this invoice. Disputed invoices in this data were paid late more than two times as often, so resolving the query is the fastest way to get paid.",
+    "High|new_customer": "There is no payment history for this customer yet, and the other details point towards risk. Confirm billing contacts and approval steps before the invoice falls due.",
+    "High|log_amount": "This is a large invoice for this ledger, and larger invoices often need extra approval on the customer's side. Check who signs it off.",
+    "High|paperless": "This invoice goes out on paper, and paper-billed invoices were paid late noticeably more often. Switching the customer to electronic billing would help future invoices.",
+    "High|country": "Invoices in this country were paid late more often than average, and the rest of the profile adds to that risk.",
+    "Medium|hist_late_rate": "This customer has a mixed record, paying some invoices on time and some late. This invoice could go either way.",
+    "Medium|hist_avg_days_late": "This customer's late payments are usually not by much, but they do happen. A light-touch reminder should be enough.",
+    "Medium|open_overdue_now": "There is another invoice overdue on this account. That raises the risk for this one, even though the customer's overall record is reasonable.",
+    "Medium|disputed": "A dispute has been raised, which pushes the risk up for a customer who would otherwise be fairly reliable. Resolve the query quickly.",
+    "Medium|new_customer": "With no payment history yet, the model falls back on the average customer. Treat the first few invoices as a test of how this customer pays.",
+    "Medium|log_amount": "The invoice is larger than usual, which adds some risk to an otherwise average profile.",
+    "Medium|paperless": "Paper billing adds some risk here. Payment is likely, but slower processing could push it past the due date.",
+    "Medium|country": "The country this invoice goes to carries slightly higher late-payment risk, which puts it in the middle band.",
+    "Low|hist_late_rate": "This customer almost always pays on time. There is no sign this invoice will be any different.",
+    "Low|hist_avg_days_late": "On the rare occasions this customer has paid late, it was only by a day or two. Low risk.",
+    "Low|open_overdue_now": "The account is clean, with nothing overdue right now, and the customer's record supports on-time payment.",
+    "Low|disputed": "No dispute has been raised, and the customer's record is good. Expect payment on time.",
+    "Low|new_customer": "There is no payment history yet, but the other details look favourable. Keep an eye on the first payment.",
+    "Low|log_amount": "This is a small invoice, which tends to be paid quickly, and the customer's record is good.",
+    "Low|paperless": "The customer is on electronic billing, which was linked to faster payment, and their record is good.",
+    "Low|country": "Invoices in this country were paid on time more often than average, and the customer's record is good."
+  }
+}
