@@ -39,10 +39,6 @@
     .bar::after { content: ""; position: absolute; left: 50%; top: -3px; bottom: -3px; width: 1px; background: var(--muted); }
     .bar span { position: absolute; top: 0; bottom: 0; border-radius: 999px; transition: all .35s ease; }
     .up { background: #dc3c3d; } .down { background: #0aac23; }
-    .note { margin-top: 16px; border-left: 3px solid var(--accent); padding: 10px 14px; background: var(--bg); border-radius: 0 8px 8px 0; }
-    .note .tag { font-size: 0.72rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
-    .note p { margin: 6px 0 0; }
-    .note .action { font-weight: 600; }
     .modelcard { margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
     .modelcard table { font-size: 0.85rem; }
     .linkrow a { margin-right: 14px; color: var(--accent); }
@@ -62,7 +58,7 @@
 
   <main class="app">
     <h1>Late-Payment Risk Scorer</h1>
-    <p class="lead">Enter an invoice and its customer's payment history to see how likely it is to be paid late, what is driving the risk, and what to do about it.</p>
+    <p class="lead">Enter an invoice and its customer's payment history to see how likely it is to be paid late and what is driving the risk.</p>
     <p class="linkrow"><a href="late-payment-risk.html">Read the case study &rarr;</a><a href="https://github.com/learningstudent2021/late-payment-risk-model" target="_blank" rel="noopener noreferrer">Code on GitHub &rarr;</a></p>
 
     <div class="app-grid">
@@ -145,12 +141,6 @@
         <ul class="drivers" id="drivers"></ul>
         <div class="hint">Red pushes the risk up, green pulls it down, compared with an average invoice.</div>
 
-        <div class="note">
-          <div class="tag">AI risk note</div>
-          <p id="note"></p>
-          <p class="action" id="action"></p>
-        </div>
-        <div class="hint" style="margin-top:6px">Notes were written in advance by an AI model (Claude) for each risk band and main driver. The app picks the matching one; nothing is sent anywhere.</div>
       </section>
     </div>
 
@@ -173,7 +163,6 @@
   (function () {
     "use strict";
     var MODEL = __MODEL__;
-    var NOTES = __NOTES__;
     var $ = function (id) { return document.getElementById(id); };
     var state = {};
 
@@ -236,16 +225,6 @@
         var style = up ? "left:50%;width:" + w + "%" : "left:" + (50 - w) + "%;width:" + w + "%";
         return "<li><span>" + LABEL[it[0]] + "</span><div class='bar'><span class='" + (up ? "up" : "down") + "' style='" + style + "'></span></div></li>";
       }).join("");
-
-      // main driver in the direction of the band
-      var sorted = Object.keys(r.contrib).map(function (k) { return [k, r.contrib[k]]; });
-      var main;
-      if (band === "Low") main = sorted.filter(function (x) { return x[1] < 0; }).sort(function (a, b) { return a[1] - b[1]; })[0];
-      else main = sorted.filter(function (x) { return x[1] > 0; }).sort(function (a, b) { return b[1] - a[1]; })[0];
-      var key = band + "|" + (main ? main[0] : "hist_late_rate");
-      if (state.past + state.overdue === 0 && band !== "Low") key = band + "|new_customer";
-      $("note").textContent = NOTES.notes[key] || NOTES.notes[band + "|hist_late_rate"];
-      $("action").textContent = "Suggested action: " + NOTES.actions[band];
     }
 
     function sync() {
