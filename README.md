@@ -1,6 +1,6 @@
 # Late-Payment Risk Model for Accounts Receivable
 
-Predicts which invoices will be paid late, using only what is known on the day the invoice is issued, and turns the score into a plain-English collection action.
+Predicts which invoices will be paid late, using only what is known on the day the invoice is issued, and shows what drives each score.
 
 **[Try the live risk scorer](https://learningstudent2021.github.io/MY-PORTFOLIO-26/late-payment-app.html)** · [Case study on my portfolio](https://learningstudent2021.github.io/MY-PORTFOLIO-26/late-payment-risk.html)
 
@@ -73,8 +73,7 @@ The risk scorer runs entirely in the browser, so it never sleeps and sends nothi
 
 - `src/train.py` exports the logistic regression weights and scaling to [`app/model.json`](app/model.json).
 - The page recomputes the same score in JavaScript. I checked it against scikit-learn's predictions and they match to four decimal places.
-- It shows the probability, a Low / Medium / High band, the five factors pushing the score up or down, and a risk note with a suggested action.
-- **AI risk notes:** I used an AI model (Claude) to write a note in advance for each combination of risk band and main driver ([`app/risk_notes.json`](app/risk_notes.json)). The app picks the one that matches. Pre-writing them keeps the app free and fast, and means no API key is exposed in the browser.
+- It shows the probability, a Low / Medium / High band and the five factors pushing the score up or down.
 
 ## Project structure
 
@@ -82,7 +81,7 @@ The risk scorer runs entirely in the browser, so it never sleeps and sends nothi
 data/      IBM accounts-receivable sample (CSV)
 src/       features.py (leakage-safe features), train.py (models, charts, export), build_app.py
 reports/   metrics.json and figures
-app/       model.json, risk_notes.json, the app page template and built page
+app/       model.json, the app page template and built page
 ```
 
 The built page in `app/` uses the portfolio's stylesheet. The live copy runs on my [portfolio site](https://learningstudent2021.github.io/MY-PORTFOLIO-26/late-payment-app.html).
