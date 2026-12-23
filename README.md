@@ -2,7 +2,7 @@
 
 Predicts which invoices will be paid late, using only what is known on the day the invoice is issued, and shows what drives each score.
 
-**[Try the live risk scorer](https://learningstudent2021.github.io/MY-PORTFOLIO-26/late-payment-app.html)** · [Case study on my portfolio](https://learningstudent2021.github.io/MY-PORTFOLIO-26/late-payment-risk.html)
+**[Try the live risk scorer](https://learningstudent2021.github.io/late-payment-app.html)** · [Case study on my portfolio](https://learningstudent2021.github.io/cv/late-payment-risk.html)
 
 ![The live risk scorer](reports/figures/app_screenshot.png)
 
@@ -84,7 +84,7 @@ reports/   metrics.json and figures
 app/       model.json, the app page template and built page
 ```
 
-The built page in `app/` uses the portfolio's stylesheet. The live copy runs on my [portfolio site](https://learningstudent2021.github.io/MY-PORTFOLIO-26/late-payment-app.html).
+The built page in `app/` uses the portfolio's stylesheet. The live copy runs on my [portfolio site](https://learningstudent2021.github.io/late-payment-app.html).
 
 ## Run it
 
@@ -106,4 +106,4 @@ python src/build_app.py  # builds app/late-payment-app.html
 Tune the band thresholds to business costs, test on a larger ledger with varied payment terms, and predict *how many* days late (regression) to feed a cash-flow forecast.
 
 ---
-**Zishan Rasheed** · [Portfolio](https://learningstudent2021.github.io/MY-PORTFOLIO-26/)
+**Zishan Rasheed** · [Portfolio](https://learningstudent2021.github.io/cv/)
